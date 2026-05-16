@@ -1,65 +1,99 @@
-import Image from "next/image";
+import { Container } from "@/components/layout/Container";
+import { Card } from "@/components/ui/Card";
+import { LinkButton } from "@/components/ui/LinkButton";
 
-export default function Home() {
+const companyStats = [
+  { label: "Articles Managed", value: "CMS" },
+  { label: "Data Storage", value: "LocalStorage" },
+  { label: "Built With", value: "Next.js" },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <Container className="space-y-12">
+      <Card className="grid gap-8 p-8 lg:grid-cols-[1.2fr_0.8fr] lg:p-12">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+            Company Profile
           </p>
+
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-slate-950 md:text-6xl">
+            Building clean digital products for modern teams.
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 md:text-lg">
+            We are a product-focused company that helps teams turn ideas into reliable,
+            maintainable, and user-friendly web applications.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <LinkButton
+              href="/articles"
+              className="px-5 py-3"
+              aria-label="Explore company articles"
+            >
+              Explore Articles
+            </LinkButton>
+
+            <LinkButton
+              href="/articles/new"
+              variant="secondary"
+              className="px-5 py-3"
+              aria-label="Create a new article"
+            >
+              Create Article
+            </LinkButton>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="rounded-3xl bg-slate-950 p-6 text-white">
+          <p className="text-sm font-medium text-slate-300">Mission</p>
+
+          <p className="mt-3 text-2xl font-semibold leading-snug">
+            Deliver simple, useful, and maintainable digital solutions.
+          </p>
+
+          <div className="mt-8 grid gap-3">
+            {companyStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-white/10 bg-white/10 p-4"
+              >
+                <p className="text-sm text-slate-300">{stat.label}</p>
+                <p className="mt-1 text-lg font-semibold">{stat.value}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </Card>
+
+      <section className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <h2 className="text-lg font-bold text-slate-950">Clean Structure</h2>
+
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            The project separates pages, components, types, and data helpers for better
+            maintainability.
+          </p>
+        </Card>
+
+        <Card>
+          <h2 className="text-lg font-bold text-slate-950">CRUD Ready</h2>
+
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            Users can create, read, update, and delete articles with persistent
+            LocalStorage data.
+          </p>
+        </Card>
+
+        <Card>
+          <h2 className="text-lg font-bold text-slate-950">Better UX</h2>
+
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            Includes validation, search, sorting, empty states, and responsive layout.
+          </p>
+        </Card>
+      </section>
+    </Container>
   );
 }
